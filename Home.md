@@ -10,6 +10,9 @@ Shown above is the Main screen of the shore software. It runs in any modern<sup>
 
 <sup>[1] Generally browsers from the last two years are targeted.</sup>
 
+[[Learn more about the general layout of the application.|General Layout]]
+
+
 ### Main Page
 
 _Shortcut: Ctrl/Cmd + M_
