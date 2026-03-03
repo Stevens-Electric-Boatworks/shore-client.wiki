@@ -73,4 +73,4 @@ If there are any active alarms, the latest, most severe alarm will be shown on t
 
 The buttons on the bottom of the page navigate you to other pages within the software. Some things to know:
 
-If there are any **unacknowledged** `ERROR` type alarms, the ACTIVE ALARMS button will flash red.
+* If there are any **unacknowledged** `ERROR` type alarms, the ACTIVE ALARMS button will flash red.
