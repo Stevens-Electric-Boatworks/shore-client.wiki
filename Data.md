@@ -13,6 +13,7 @@ On the right side of the screen is the Session List. This table is purely for in
 As soon as the boat connects to the shore server, it begins a new session. Then, any information it receives is stored into the internal buffers (and uploaded to the database). If a new client connects in the middle of a session, they will be sent all the information starting from the beginning of the session. Once the boat disconnects, the session is concluded.
 
 > [!INFO]
+>
 > **Motivation for Sessions**
 > 
 > Before sessions, a client needed to be connected to the shore server before the boat was started in order to receive all information about the boat. If the boat was started first and then a client connected, the user could only see information that came in starting with the time that they connected. What if we wanted to see logs or alarms from before we connected?
