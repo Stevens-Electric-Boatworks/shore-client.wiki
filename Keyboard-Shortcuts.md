@@ -28,3 +28,5 @@ G | Go to GNSS page
 S | Go to Socket page
 M | Go to Motor page
 A | Go to Alarm History page
+Y | Go to System page
+R | Visit the Relaxation Vault
