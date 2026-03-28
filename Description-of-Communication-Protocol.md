@@ -6,6 +6,8 @@
 
 **Client/Boat Identification**
 Identifies the connected client to the shore server as either an observer client (i.e. the shore client) OR the boat.
+* Shore client sends this message to server.
+* Server responds with all alarms and logs from the current session.
 
 | Parameter | Type         | Contents           |
 | --------- | ------------ | ------------------ |
@@ -21,12 +23,38 @@ Example Message
 ```
 
 
-Session Initialization
+**Session Initialization**
+Begin a new session. Indicates to shore clients that they should clear their alarms and logs from memory.
+* Server sends this message to shore clients.
+
+| Parameter   | Type         | Contents                                      |
+| ----------- | ------------ | --------------------------------------------- |
+| `type`      | Const string | `session`                                     |
+
+
+**Ping/Pong**
+Test connection to the shore server and get round trip time.
+* Any client sends this message to server.
+* Server replies with response as detailed below.
+
+| Parameter   | Type         | Contents                                      |
+| ----------- | ------------ | --------------------------------------------- |
+| `type`      | Const string | `ping`                                        |
+| `timestamp` | String       | Current time since UNIX epoch in milliseconds |
+
+Server Response:
+
+| Parameter   | Type         | Contents                                           |
+| ----------- | ------------ | -------------------------------------------------- |
+| `type`      | Const string | `pong`                                             |
+| `timestamp` | String       | The exact same String provided to it by the client |
 
 
 ## Alarms Services
 
-### Set/Latch An Alarm
+**Set/Latch An Alarm**
+* Boat sends this message to server.
+* Server propagates message to shore clients.
 
 | Parameter | Type           | Contents        |
 | --------- | -------------- | --------------- |
@@ -46,7 +74,9 @@ Session Initialization
 | `resolvedAt`     | Date         | Datetime when alarm was resolved     |
 
 
-### Acknowledge An Alarm
+Acknowledge An Alarm
+* Boat sends this message to server.
+* Server propagates message to shore clients.
 
 | Parameter | Type         | Contents                                    |
 | --------- | ------------ | ------------------------------------------- |
@@ -55,7 +85,10 @@ Session Initialization
 | `id`      | Number       | The numeric ID of the alarm to acknowledge. |
 
 
-### Resolve/Unlatch An Alarm
+Resolve/Unlatch An Alarm
+* Boat sends this message to server.
+* Server propagates message to shore clients.
+
 | Parameter | Type         | Contents                                |
 | --------- | ------------ | --------------------------------------- |
 | `type`    | Const string | `alarm`                                 |
@@ -70,6 +103,8 @@ Session Initialization
 ## Data Services
 
 **Set Data Variables**
+* Boat sends this message to server.
+* Server propagates message to shore clients.
 
 | Parameter | Type         | Contents               |
 | --------- | ------------ | ---------------------- |
